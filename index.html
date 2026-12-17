@@ -53,7 +53,28 @@ section{border:3px solid #222;margin:8px 0}
 @media(max-width:560px){.word{font-size:23px;min-height:90px}.legend{font-size:11px}}
 @media(max-width:390px){.word{font-size:19px}}
 
-.word{font-family:Arial,sans-serif;direction:ltr;white-space:normal;overflow-wrap:anywhere;font-size:29px}.ayah{direction:ltr}.bism{font-family:Arial,sans-serif;font-size:29px}@media(max-width:560px){.word{font-size:23px;min-height:90px}}section[hidden]{display:none!important}</style><style>.ayah{direction:ltr;grid-template-columns:repeat(2,minmax(0,1fr))}.word{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif;min-height:85px;font-size:clamp(23px,6vw,36px);overflow-wrap:anywhere}@media(max-width:560px){.word{min-height:76px;font-size:clamp(22px,6vw,31px)}}</style></head><body><main>
+.word{font-family:Arial,sans-serif;direction:ltr;white-space:normal;overflow-wrap:anywhere;font-size:29px}.ayah{direction:ltr}.bism{font-family:Arial,sans-serif;font-size:29px}@media(max-width:560px){.word{font-size:23px;min-height:90px}}section[hidden]{display:none!important}</style><style>.ayah{direction:ltr;grid-template-columns:repeat(2,minmax(0,1fr))}.word{direction:ltr;unicode-bidi:isolate;font-family:Arial,sans-serif;min-height:85px;font-size:clamp(23px,6vw,36px);overflow-wrap:anywhere}@media(max-width:560px){.word{min-height:76px;font-size:clamp(22px,6vw,31px)}}</style><style id="mekteb-online-only-style">a[download],button[id*="download" i],button[class*="download" i],button[onclick*="download" i],a[id*="download" i],[data-tab*="download" i],[data-page*="download" i],#downloads,#download,#downloadBtn,#dl,[data-mekteb-online-hidden]{display:none!important}</style>
+<script id="mekteb-online-only-script">
+(function(){
+"use strict";
+const selector='a[download],button,a,[role="button"],input[type="button"],input[type="submit"],[data-tab],[data-page]';
+function isDownload(e){
+ if(!e||!e.getAttribute)return false;
+ const label=(e.textContent||e.value||'').trim();
+ if(/(?:poveznic|početni ekran|početni zaslon|izvještaj)/i.test(label))return false;
+ if(e.hasAttribute('download'))return true;
+ const attrs=['id','class','onclick','data-tab','data-page'].map(k=>e.getAttribute(k)||'').join(' ');
+ if(/\b(?:download\w*|dl|preuzmi\w*|saveHTML|exportHTML|saveGame)\b/i.test(attrs))return true;
+ return /^(?:[\s↓⬇⇩📥💾\uFE0F]*)(?:downloads?|preuzmi(?:te|t)?|sačuvaj HTML|spremi HTML)(?:\s|$)/i.test(label);
+}
+function hide(e){if(!isDownload(e))return;e.setAttribute('data-mekteb-online-hidden','');if(e.tagName==='A')e.removeAttribute('href');if('disabled'in e)e.disabled=true;}
+function scan(){document.querySelectorAll(selector).forEach(hide);document.querySelectorAll('audio,video').forEach(e=>{const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());});}
+document.addEventListener('click',function(ev){const el=ev.target&&ev.target.closest&&ev.target.closest(selector);if(isDownload(el)){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+function init(){scan();new MutationObserver(function(records){for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.matches(selector))hide(n);n.querySelectorAll(selector).forEach(hide);const media=n.matches('audio,video')?[n]:Array.from(n.querySelectorAll('audio,video'));for(const e of media){const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());}}}).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+</head><body><main>
 <h1>Sura En-Nas – transkripcija</h1><p class="sub">6 ajeta • transkripcija s tedžvidskim bojama • riječ po riječ</p>
 <div class="legend">Crveno = tvrdi glasovi i oštro h • zeleno = meki s/z • plavo = vokal uz ajn • crna crta = dužina</div><div class="top">
 <button onclick="playAll()">▶ Uči sve ajete redom</button>
